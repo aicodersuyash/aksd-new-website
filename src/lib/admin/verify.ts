@@ -7,8 +7,9 @@ import { FIRESTORE_BASE, FIRESTORE_EMULATOR } from "@/lib/firestore";
 // public keys, then the user's role is read from Firestore using their own token,
 // so the Firestore rules decide what they may see.
 
-const PROJECT = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "aksd-school";
-const OWNER_UID = "zhpbdToNAefmCXb8pNO5gfznDCH2";
+const PROJECT = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "aksd-school-web";
+// The school owner's account is always an admin. Set in .env.production (must match firestore.rules).
+const OWNER_UID = process.env.NEXT_PUBLIC_OWNER_UID || "zhpbdToNAefmCXb8pNO5gfznDCH2";
 const JWKS = createRemoteJWKSet(new URL("https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com"));
 
 export type Role = "admin" | "editor";

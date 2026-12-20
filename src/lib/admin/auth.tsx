@@ -8,7 +8,8 @@ import { refreshPublicPages, type ContentTag } from "@/app/admin/actions";
 // Who is signed in, and what they may do. This only shapes the screens;
 // the real protection is in the Firestore rules, which check every read and write.
 export type Role = "admin" | "editor";
-const OWNER_UID = "zhpbdToNAefmCXb8pNO5gfznDCH2";
+// The school owner's account is always an admin. Set in .env.production (must match firestore.rules).
+const OWNER_UID = process.env.NEXT_PUBLIC_OWNER_UID || "zhpbdToNAefmCXb8pNO5gfznDCH2";
 
 type Ctx = {
   user: User | null;

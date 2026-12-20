@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     // Photos uploaded to Firebase Storage from the admin dashboard (Phase 6).
-    remotePatterns: [{ protocol: "https", hostname: "firebasestorage.googleapis.com", pathname: "/v0/b/aksd-school.firebasestorage.app/**" }],
+    remotePatterns: [{ protocol: "https", hostname: "firebasestorage.googleapis.com", pathname: "/v0/b/aksd-school-web.firebasestorage.app/**" }],
   },
   turbopack: {
     rules: {

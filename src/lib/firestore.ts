@@ -3,7 +3,7 @@
 // and write is still checked by the Firestore security rules, exactly like the SDK.
 // Admin-only data is never read through this file.
 
-const PROJECT = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "aksd-school";
+const PROJECT = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "aksd-school-web";
 const API_KEY = process.env.NEXT_PUBLIC_FIREBASE_API_KEY ?? "";
 // Local testing only: NEXT_PUBLIC_FIREBASE_EMULATOR=1 reads the Firestore emulator instead.
 export const FIRESTORE_EMULATOR = process.env.NEXT_PUBLIC_FIREBASE_EMULATOR === "1";

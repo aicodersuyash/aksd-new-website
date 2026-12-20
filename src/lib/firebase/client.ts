@@ -1,6 +1,6 @@
 "use client";
 // Firebase Web SDK for the admin dashboard ONLY. Public pages never import this file,
-// so visitors don't download the SDK. It reuses the existing `aksd-school` project
+// so visitors don't download the SDK. It uses the new site's own `aksd-school-web` project
 // config from .env.local; nothing here is secret. Admin SDK / service-account keys
 // must never be added to this project's frontend.
 import { getApp, getApps, initializeApp, type FirebaseOptions } from "firebase/app";
