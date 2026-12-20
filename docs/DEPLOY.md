@@ -4,7 +4,7 @@ This guide takes the new site from your computer to the internet. It is written 
 that you can follow it without being a developer. It takes about 45 minutes the first time.
 
 **What it costs:** nothing. Everything below uses Cloudflare's free plan and the free
-(Spark) Firebase plan you already have. No card is needed.
+(Spark) Firebase plan. No card is needed.
 
 **What stays safe:** the current site at theaksd.org keeps working until the very last
 step (Part 6), and you can undo that step in minutes.
@@ -18,7 +18,7 @@ You need:
 - A **GitHub** account (free), with this project in a **new, private** repository.
   Do not use the repository of the current site.
 - A **Cloudflare** account (free): https://dash.cloudflare.com/sign-up
-- Access to the **Firebase console** for the project `aksd-school`.
+- Access to the **Firebase console** for the new site's project `aksd-school-web`.
 - Access to wherever **theaksd.org** was bought (the "domain registrar"). Only needed for Part 6.
 
 ---
@@ -28,8 +28,8 @@ You need:
 The new site needs the Phase 6 rules. They also close the gap where anyone could read
 every student's marks.
 
-1. Open https://console.firebase.google.com and choose **aksd-school**.
-2. Go to **Firestore Database → Rules**.
+1. Open https://console.firebase.google.com and choose **aksd-school-web**.
+2. Go to **Firestore Database → Rules**. (The new site uses its own project, **aksd-school-web**. The old **aksd-school** project is left as it is.)
 3. Copy the old rules into a text file on your computer first, as a backup.
 4. Replace everything with the contents of `firestore.rules` (in this project) and click **Publish**.
 
