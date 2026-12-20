@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aksd-website",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // The worker calls itself to refresh cached pages in the background.
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "aksd-website" }],
+  // Cached pages. Create with: npx wrangler kv namespace create NEXT_INC_CACHE_KV
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "2d743ade356b44bfae4f5e1644f51e94" }],
+  // "Refresh now" records for notices, gallery, downloads. Create with: npx wrangler d1 create aksd-website-tags
+  "d1_databases": [{ "binding": "NEXT_TAG_CACHE_D1", "database_name": "aksd-website-tags", "database_id": "f937e2ca-ea61-46d9-ab33-96a9d798e4f5" }],
+  "durable_objects": { "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }],
+  // Image resizing through Cloudflare Images (free plan: 5,000 new sizes a month).
+  "images": { "binding": "IMAGES" },
+  "observability": { "enabled": true }
+}

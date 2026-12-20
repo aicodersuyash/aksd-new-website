@@ -2,8 +2,21 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Cache Components ("use cache") is not yet reliable on Cloudflare Workers, so data
+  // is cached with unstable_cache + tags instead (see src/lib/notices.ts).
+  // Old static-site addresses (GitHub Pages) keep working and pass their Google ranking on.
+  async redirects() {
+    return [
+      { source: "/index.html", destination: "/", permanent: true },
+      { source: "/notices.html", destination: "/notices", permanent: true },
+      { source: "/gallery.html", destination: "/gallery", permanent: true },
+      { source: "/results.html", destination: "/results", permanent: true },
+    ];
+  },
+  images: {
+    // Photos uploaded to Firebase Storage from the admin dashboard (Phase 6).
+    remotePatterns: [{ protocol: "https", hostname: "firebasestorage.googleapis.com", pathname: "/v0/b/aksd-school.firebasestorage.app/**" }],
+  },
   turbopack: {
     rules: {
       "*.css": {

@@ -1,0 +1,61 @@
+// Single source of truth for school facts. Every page, the footer and the
+// structured data (JSON-LD) read from here, so details stay consistent.
+// Later (Phase 5) these values will be editable from the admin dashboard.
+
+export const site = {
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://theaksd.org",
+  name: "Anil Kumar Shakuntala Devi Residential School",
+  shortName: "AKSD Residential School",
+  motto: { hi: "आत्मदीपो भव", en: "Be a light unto yourself" },
+  values: "ज्ञान, संस्कार, नेतृत्व, स्वावलंबन",
+  founded: "2012-02-29",
+  inaugurated: "2013-01-27",
+  society: "Sishupalan Educational & Welfare Society",
+  societyReg: "69/2019",
+  jacCode: "420214",
+  udise: "20070131901",
+  classes: "Nursery to Class 10",
+  // Change this one value when a new admission season opens; every page follows.
+  admissionSession: "2027–28",
+  address: {
+    line1: "Chandayan (Shankardham), Kharagdiha",
+    line2: "Mohanpur Block, Deoghar",
+    locality: "Deoghar",
+    region: "Jharkhand",
+    postalCode: "814157",
+    country: "IN",
+    landmark: "Near Trikut Pahar",
+  },
+  phones: [
+    { display: "+91 79033 81982", tel: "+917903381982" },
+    { display: "+91 79039 36449", tel: "+917903936449" },
+  ],
+  hours: "Every day, 7 AM to 6 PM",
+  social: {
+    youtube: "https://youtube.com/@aksdrs",
+    facebook: "https://facebook.com/aksdrs",
+  },
+  mapsQuery: "AKSD Residential School, Chandayan, Mohanpur, Deoghar, Jharkhand 814157",
+} as const;
+
+// The two people the school is named after: the founder's parents.
+// Add each person's story to `story` (one paragraph per string) and a photo path
+// when the family supplies them; the About page shows them automatically.
+export const namesakes = [
+  { name: "Anil Kumar Jha", hi: "अनिल कुमार झा", relation: "Father of Prof. Palan Kumar Jha", story: [] as string[], photo: undefined as string | undefined },
+  { name: "Shakuntala Devi", hi: "शकुंतला देवी", relation: "Mother of Prof. Palan Kumar Jha", story: [] as string[], photo: undefined as string | undefined },
+];
+
+export const nav = [
+  { href: "/about", label: "About" },
+  { href: "/academics", label: "Academics" },
+  { href: "/campus-life", label: "Campus life" },
+  { href: "/facilities", label: "Facilities" },
+  { href: "/contact", label: "Contact" },
+] as const;
+
+export const quickLinks = [
+  { href: "/results", label: "Results" },
+  { href: "/notices", label: "Notices" },
+  { href: "/downloads", label: "Downloads" },
+] as const;

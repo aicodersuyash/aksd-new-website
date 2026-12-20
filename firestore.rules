@@ -1,0 +1,90 @@
+rules_version = '2';
+// AKSD Firestore rules, phase 6 (admin dashboard with roles).
+// Includes: the results privacy fix, phase 5 (downloads, enquiries) and roles.
+//
+// Roles live in admins/{uid}: { role: "admin" | "editor", email, name }.
+//   admin  : everything, including results and the team list.
+//   editor : notices, gallery, downloads, and reading enquiries.
+// The original admin account (uid below) is always an admin, so you can never lock yourself out.
+// Nobody can give themselves a role: only an admin can write to admins/.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner() { return signedIn() && request.auth.uid == "zhpbdToNAefmCXb8pNO5gfznDCH2"; }
+    function roleDoc() { return get(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function hasRole(r) {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)) && roleDoc().data.role in r;
+    }
+    function isAdmin() { return isOwner() || hasRole(['admin']); }
+    function isEditor() { return isAdmin() || hasRole(['editor']); }
+
+    match /admins/{uid} {
+      allow get: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && request.resource.data.role in ['admin', 'editor']
+        && request.resource.data.keys().hasOnly(['role', 'email', 'name', 'addedAt', 'addedBy']);
+      allow delete: if isAdmin();
+    }
+
+    match /notices/{docId} {
+      allow read: if true;
+      allow write: if isEditor();
+    }
+    match /gallery/{docId} {
+      allow read: if true;
+      allow write: if isEditor();
+    }
+    match /downloads/{docId} {
+      allow read: if true;
+      allow write: if isEditor();
+    }
+
+    // Full class sheets (names, fathers' names, marks) are admin-only.
+    match /results/{docId} {
+      allow read, write: if isAdmin();
+    }
+    // Public metadata only (term, class, session, subject order, counts). No student data.
+    match /resultSets/{setId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    // One document per student, id = SHA-256 of session|term|class|roll|father's first name.
+    // Can only be opened by someone who already knows those values. Listing is denied.
+    match /resultLookup/{key} {
+      allow get: if isAdmin() || resource.data.published == true;
+      allow list: if isAdmin();
+      allow write: if isAdmin();
+    }
+    match /subjectTemplates/{classId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Enquiries: the public may only create a well-formed one. Staff read and update; only admins delete.
+    match /enquiries/{docId} {
+      allow read: if isEditor();
+      allow update: if isEditor() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'note', 'updatedAt']);
+      allow delete: if isAdmin();
+      allow create: if isAdmin() || validEnquiry(request.resource.data);
+    }
+    function validEnquiry(d) {
+      return d.keys().hasOnly(['kind', 'parentName', 'phone', 'studentName', 'classApplying', 'admissionType', 'message', 'status', 'createdAt'])
+        && d.keys().hasAll(['kind', 'parentName', 'phone', 'status', 'createdAt'])
+        && d.kind in ['admission', 'contact']
+        && d.status == 'new'
+        && d.parentName is string && d.parentName.size() >= 2 && d.parentName.size() <= 100
+        && d.phone is string && d.phone.matches('^(\\+91)?[6-9][0-9]{9}$')
+        && (!('studentName' in d) || (d.studentName is string && d.studentName.size() <= 100))
+        && (!('classApplying' in d) || (d.classApplying is string && d.classApplying.size() <= 20))
+        && (!('admissionType' in d) || d.admissionType in ['', 'Day scholar', 'Residential'])
+        && (!('message' in d) || (d.message is string && d.message.size() <= 1000))
+        && d.createdAt is timestamp
+        && d.createdAt > request.time - duration.value(5, 'm')
+        && d.createdAt < request.time + duration.value(5, 'm');
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AKSD Residential School website (new)
 
-## Getting Started
+Next.js 16 rebuild of https://theaksd.org. The live site is untouched until launch.
 
-First, run the development server:
+## Run it on your computer
+1. Install Node.js 20 or newer (https://nodejs.org).
+2. In this folder:
+   ```
+   npm install
+   copy .env.example .env.local    (Windows)   |   cp .env.example .env.local   (Mac/Linux)
+   ```
+   Fill `NEXT_PUBLIC_FIREBASE_API_KEY` in `.env.local` (same web key the current site uses).
+3. `npm run dev` and open http://localhost:3000
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+`npm run build && npm start` runs the production version.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
+| Path | Purpose |
+|---|---|
+| `src/lib/site.ts` | School facts (name, address, phones, codes). Edit here and every page + Google data updates. |
+| `src/lib/notices.ts` | Reads the existing Firestore `notices` collection (read-only, cached for 1 minute). |
+| `src/lib/schema.ts` | Google structured data (School / EducationalOrganization). |
+| `src/app/layout.tsx` | Fonts, header, footer, site-wide SEO tags. |
+| `src/app/page.tsx` | Homepage, assembled from `src/components/home/*`. |
+| `src/components/ui/Reveal.tsx` | Scroll animations (fade-up, photo wipe). |
+| `src/components/home/Hero.tsx` | Hero: photo zoom + parallax, title reveal, Trikut ridge line. |
+| `src/components/home/Journey.tsx` | "Since 2012" timeline with the line that grows on scroll. |
+| `public/images/` | Photos, named for search engines. Replace with high-resolution originals using the same names. |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Status
+- Phase 3 (homepage) done. Other menu links point to pages built in Phase 4.
+- Animations respect the visitor's "reduce motion" setting.
+- No Firebase data is written by this site yet.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Phase 5: Firebase
 
-## Learn More
+- `src/lib/firestore.ts`: small Firestore REST client for public data (no SDK shipped to visitors). Rules still apply to every call.
+- `src/lib/notices.ts`, `src/lib/results.ts`: now use it.
+- `src/lib/gallery.ts` + `src/app/media/gallery/[id]/route.ts`: photos from the `gallery` collection. Base64 photos are served as normal cached image files.
+- `src/lib/downloads.ts`: the Downloads page reads `downloads`.
+- `src/lib/enquiry.ts`: also saves to `enquiries` when `ENQUIRIES_TO_FIRESTORE=1`.
+- `src/lib/firebase/client.ts`: Firebase Web SDK for the admin dashboard only.
+- Rules and tests: project files `aksd-redesign/phase5/`.
 
-To learn more about Next.js, take a look at the following resources:
+Cache tags (`notices`, `gallery`, `downloads`) let the admin dashboard refresh pages right after an edit.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Phase 6: admin dashboard (/admin)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Public pages live in `src/app/(site)/` (with header and footer); the dashboard in `src/app/admin/` has its own layout and is noindex.
+- `src/lib/admin/auth.tsx`: sign-in and role (admin / editor from Firestore `admins/{uid}`; the original admin uid is always admin).
+- `src/lib/admin/verify.ts` + `src/app/admin/actions.ts`: server checks the Firebase ID token (Google public keys, no service account) before refreshing cached pages.
+- `src/lib/admin/results-sync.ts`: secure results publishing (ported from the tested results-sync page).
+- `src/lib/admin/image.ts`: photos are resized in the browser before upload.
+- Local testing against emulators: set `NEXT_PUBLIC_FIREBASE_EMULATOR=1`, `NEXT_PUBLIC_FIREBASE_PROJECT_ID=demo-aksd`. Never set this in production.
+- Rules, tests and screenshots: project files `aksd-redesign/phase6/`.
 
-## Deploy on Vercel
+## Phase 8: analytics
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `src/components/Analytics.tsx`: loads GA4 (`NEXT_PUBLIC_GA_ID`) or GTM (`NEXT_PUBLIC_GTM_ID`) on public pages only, with Consent Mode v2 (analytics cookies off until the visitor allows; ads always off).
+- `src/lib/track.ts`: the only way to send events; it drops anything that looks like personal data.
+- Events: generate_lead (form type only), phone_click, directions_click, file_download, video_play, outbound_click, result_lookup (found or not_found only).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Phase 10: Going live (Cloudflare, free)
+
+- Hosting: Cloudflare Workers free plan through OpenNext (`@opennextjs/cloudflare`).
+  `wrangler.jsonc` and `open-next.config.ts` hold the settings. `.env.production` holds the public build settings.
+- Data caching uses `unstable_cache` with tags (`src/lib/notices.ts`, `gallery.ts`, `downloads.ts`),
+  because Next.js "Cache Components" are not yet reliable on Cloudflare. Dashboard edits call
+  `revalidateTag`, so changes show at once.
+- `npm run preview` runs the Cloudflare version locally; `npm run deploy` deploys from a computer that is signed in to Cloudflare.
+- Step-by-step guides: `docs/DEPLOY.md` (first launch) and `docs/MAINTENANCE.md` (day-to-day care).
+- `firestore.rules`: the rules to publish in Firebase before launch.

@@ -1,26 +1,108 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Brand tokens, taken from the AKSD crest, gate and buses.
+   Blue = brand, red = actions only, orange = small accents, yellow = thin highlights. */
+@theme {
+  --color-blue-ink: #0f2447;
+  --color-brand: #14315c;
+  --color-brand-2: #1e4580;
+  --color-action: #c62828;
+  --color-action-2: #a11f1f;
+  --color-accent: #e8801a;
+  --color-accent-ink: #a8530a; /* orange dark enough for text on white (5:1) */
+  --color-highlight: #f5c518;
+  --color-ink: #162033;
+  --color-ink-2: #4a5568;
+  --color-line: #dde3ec;
+  --color-paper: #f6f7f9;
+
+  --font-display: var(--font-eczar), Georgia, serif;
+  --font-sans: var(--font-mukta), system-ui, sans-serif;
+
+  --radius-sm: 3px;
+  --container-site: 1180px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  h1, h2, h3 { @apply font-display text-brand; font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; }
+  :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility wrap { max-width: var(--container-site); margin-inline: auto; padding-inline: 24px; }
+@utility h2-size { font-size: clamp(1.9rem, 3.4vw, 2.75rem); }
+@utility lede { font-size: 1.18rem; color: var(--color-ink-2); max-width: 60ch; }
+
+/* CSS-only entrance for page titles (no JavaScript needed, so it is instant). */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes settle { from { transform: scale(1.12); } to { transform: scale(1); } }
+.rise { animation: rise .9s var(--ease-out-expo) both; }
+/* Mobile menu: opens as a circle from the Menu button, items slide in after it. */
+@keyframes menu-in { from { clip-path: circle(0% at 92% 6%); } to { clip-path: circle(150% at 92% 6%); } }
+@keyframes menu-out { from { clip-path: circle(150% at 92% 6%); } to { clip-path: circle(0% at 92% 6%); } }
+@keyframes menu-item { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.menu-open { animation: menu-in .55s var(--ease-out-expo) both; }
+.menu-close { animation: menu-out .4s var(--ease-out-expo) both; }
+.menu-item { animation: menu-item .5s var(--ease-out-expo) both; }
+.rise-2 { animation-delay: .12s; }
+.hero-settle { animation: settle 2.4s var(--ease-out-expo) both; }
+
+/* Homepage hero entrance, pure CSS so it plays before any JavaScript loads. */
+@keyframes line-up { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes kenburns { from { transform: scale(1.16); } to { transform: scale(1.02); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.line-up { display: block; animation: line-up 1s var(--ease-out-expo) both; }
+.fade-up { animation: fade-up .8s var(--ease-out-expo) both; }
+.kenburns { animation: kenburns 2.6s var(--ease-out-expo) both; }
+.draw { stroke-dasharray: 1; animation: draw 2.4s ease-in-out .4s both; }
+/* Gentle parallax where the browser supports scroll-driven animations; others just don't move. */
+@media (prefers-reduced-motion: no-preference) {
+@supports (animation-timeline: scroll()) {
+  @keyframes drift { to { transform: translateY(18%); } }
+  @keyframes fade-out { to { opacity: 0; } }
+  .parallax { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+  .scroll-fade { animation: fade-out linear both; animation-timeline: scroll(root); animation-range: 0 70svh; }
+}
+}
+
+.prose-school p { margin-bottom: 1em; max-width: 68ch; }
+.prose-school h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin: 1.6em 0 .5em; }
+.prose-school h3 { font-size: 1.3rem; margin: 1.4em 0 .4em; }
+.prose-school ul { list-style: disc; padding-left: 1.2em; margin-bottom: 1em; }
+.prose-school li { margin: .3em 0; }
+
+/* Scroll-linked entrances, done by the browser (no JavaScript). Browsers without
+   scroll-driven animations simply show the content with no effect. */
+.scroll-progress { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+@supports (animation-timeline: view()) {
+  @keyframes in-up { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+  @keyframes in-left { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+  @keyframes wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes unzoom { from { transform: scale(1.18); } to { transform: scale(1); } }
+  @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+  @keyframes bg-drift { from { transform: translateY(-8%); } to { transform: translateY(8%); } }
+  .reveal { animation: in-up linear both; animation-timeline: view(); animation-range: entry var(--stagger, 0%) entry calc(55% + var(--stagger, 0%)); }
+  .reveal-x { animation: in-left linear both; animation-timeline: view(); animation-range: entry 10% entry 70%; }
+  .img-wipe { animation: wipe linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+  .img-unzoom { animation: unzoom linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+  .pop { animation: pop linear both; animation-timeline: view(); animation-range: entry 60% entry 100%; }
+  .grow-line { animation: grow-y linear both; animation-timeline: view(); animation-range: entry 25% exit 45%; }
+  .bg-drift { animation: bg-drift linear both; animation-timeline: view(); animation-range: cover; }
+  .scroll-progress { display: block; animation: grow-x linear both; animation-timeline: scroll(root); }
+}
 }
