@@ -1,9 +1,9 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
-import { Bell, Download, FileSpreadsheet, Images, Inbox, LayoutDashboard, LogOut, ShieldAlert, Users, ExternalLink } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Bell, ClipboardPen, Download, FileSpreadsheet, Images, Inbox, LayoutDashboard, LogOut, ShieldAlert, Users, ExternalLink } from "lucide-react";
 import { AuthProvider, useAuth, type Role } from "@/lib/admin/auth";
 import { Btn, Field, inputCls, Notice } from "@/components/admin/ui";
 import logo from "@public/images/brand/aksd-logo.jpg";
@@ -14,10 +14,13 @@ const NAV: { href: string; label: string; icon: typeof Bell; roles: Role[] }[] =
   { href: "/admin/gallery", label: "Gallery", icon: Images, roles: ["admin", "editor"] },
   { href: "/admin/downloads", label: "Downloads", icon: Download, roles: ["admin", "editor"] },
   { href: "/admin/enquiries", label: "Enquiries", icon: Inbox, roles: ["admin", "editor"] },
+  { href: "/admin/marks", label: "Marks entry", icon: ClipboardPen, roles: ["admin", "teacher"] },
   { href: "/admin/results", label: "Results", icon: FileSpreadsheet, roles: ["admin"] },
   { href: "/admin/team", label: "Team", icon: Users, roles: ["admin"] },
 ];
 export const ADMIN_ONLY = ["/admin/results", "/admin/team"];
+// Teachers may only open Marks entry; every other dashboard page sends them there.
+const TEACHER_HOME = "/admin/marks";
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
   return (
@@ -30,6 +33,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 function Gate({ children }: { children: React.ReactNode }) {
   const { user, role, loading, signOutNow } = useAuth();
   const path = usePathname();
+  const router = useRouter();
+  const teacherAway = role === "teacher" && !path.startsWith(TEACHER_HOME);
+  useEffect(() => { if (teacherAway) router.replace(TEACHER_HOME); }, [teacherAway, router]);
   if (loading) return <div className="grid min-h-dvh place-items-center text-ink-2">Loading…</div>;
   if (!user) return <SignIn />;
   if (!role)
@@ -37,12 +43,12 @@ function Gate({ children }: { children: React.ReactNode }) {
       <Centered>
         <ShieldAlert aria-hidden size={36} className="text-action" />
         <h1 className="mt-3 text-[1.6rem]">No access yet</h1>
-        <p className="mt-2 text-ink-2">You are signed in as {user.email ?? "this account"}, but it hasn&apos;t been given access to the dashboard. Ask the school&apos;s admin to add you on the Team page with this ID:</p>
+        <p className="mt-2 text-ink-2">You are signed in as {user.email ?? "this account"}, but it hasn&apos;t been given access yet. Teachers and staff: send this ID to the school&apos;s admin, who adds you on the Team page:</p>
         <code className="mt-3 block break-all rounded-sm bg-paper px-3 py-2 text-[.9rem]">{user.uid}</code>
         <Btn kind="line" className="mt-5" onClick={signOutNow}>Sign out</Btn>
       </Centered>
     );
-  const blocked = role !== "admin" && ADMIN_ONLY.some((p) => path.startsWith(p));
+  const blocked = (role !== "admin" && ADMIN_ONLY.some((p) => path.startsWith(p))) || teacherAway || (role === "editor" && path.startsWith(TEACHER_HOME));
   return (
     <div className="min-h-dvh bg-paper lg:grid lg:grid-cols-[240px_1fr]">
       <aside className="border-b border-line bg-blue-ink text-white lg:sticky lg:top-0 lg:h-dvh lg:border-b-0">
@@ -74,7 +80,7 @@ function Gate({ children }: { children: React.ReactNode }) {
           <Link href="/" target="_blank" className="rounded-sm px-3 py-2 text-[.9rem] text-brand hover:bg-white">View website</Link>
           <Btn kind="line" onClick={signOutNow}>Sign out</Btn>
         </div>
-        <div className="mx-auto max-w-6xl">{blocked ? <Notice kind="error">Only an admin can open this page.</Notice> : children}</div>
+        <div className="mx-auto max-w-6xl">{teacherAway ? <p className="text-ink-2">Opening marks entry…</p> : blocked ? <Notice kind="error">Only an admin can open this page.</Notice> : children}</div>
       </main>
     </div>
   );

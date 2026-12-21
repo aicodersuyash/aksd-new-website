@@ -2,9 +2,13 @@ rules_version = '2';
 // AKSD Firestore rules, phase 6 (admin dashboard with roles).
 // Includes: the results privacy fix, phase 5 (downloads, enquiries) and roles.
 //
-// Roles live in admins/{uid}: { role: "admin" | "editor", email, name }.
-//   admin  : everything, including results and the team list.
-//   editor : notices, gallery, downloads, and reading enquiries.
+// Roles live in admins/{uid}: { role: "admin" | "editor" | "teacher", email, name, classes? }.
+//   admin   : everything, including results and the team list.
+//   editor  : notices, gallery, downloads, and reading enquiries.
+//   teacher : marks entry only, for the classes an admin assigned:
+//             classes: { "Class 3": { details: true, subjects: ["s_MATHS", ...], names: [...] } }
+//             details = may add students and edit roll no., name, father's name.
+//             subjects = the marks fields they may fill in.
 // The original admin account (uid below) is always an admin, so you can never lock yourself out.
 // Nobody can give themselves a role: only an admin can write to admins/.
 service cloud.firestore {
@@ -18,11 +22,23 @@ service cloud.firestore {
     function isAdmin() { return isOwner() || hasRole(['admin']); }
     function isEditor() { return isAdmin() || hasRole(['editor']); }
 
+    // Teachers: only the classes an admin assigned to them.
+    function teacherClasses() { return roleDoc().data.get('classes', {}); }
+    function teachesClass(cls) { return hasRole(['teacher']) && cls in teacherClasses(); }
+    function sheet(sheetId) { return get(/databases/$(database)/documents/sheets/$(sheetId)).data; }
+    function sheetOpen(sheetId) { return sheet(sheetId).get('locked', false) != true; }
+    function mayEditDetails(cls) { return teacherClasses()[cls].get('details', false) == true; }
+    function editableFields(cls) {
+      return (mayEditDetails(cls) ? ['roll', 'name', 'father'] : [])
+        .concat(teacherClasses()[cls].get('subjects', []))
+        .concat(['updatedAt', 'updatedBy']);
+    }
+
     match /admins/{uid} {
       allow get: if isAdmin() || (signedIn() && request.auth.uid == uid);
       allow list: if isAdmin();
-      allow create, update: if isAdmin() && request.resource.data.role in ['admin', 'editor']
-        && request.resource.data.keys().hasOnly(['role', 'email', 'name', 'addedAt', 'addedBy']);
+      allow create, update: if isAdmin() && request.resource.data.role in ['admin', 'editor', 'teacher']
+        && request.resource.data.keys().hasOnly(['role', 'email', 'name', 'addedAt', 'addedBy', 'classes']);
       allow delete: if isAdmin();
     }
 
@@ -58,6 +74,25 @@ service cloud.firestore {
     match /subjectTemplates/{classId} {
       allow read: if true;
       allow write: if isAdmin();
+    }
+
+    // Marks entry. Admins open a sheet per class and exam; assigned teachers fill it in.
+    // Each student is one document, so a subject teacher can only touch their own subject fields.
+    match /sheets/{sheetId} {
+      allow read: if isAdmin() || teachesClass(resource.data.className);
+      allow write: if isAdmin();
+      match /students/{studentId} {
+        allow read: if isAdmin() || teachesClass(sheet(sheetId).className);
+        allow create: if isAdmin() || (sheetOpen(sheetId) && teachesClass(sheet(sheetId).className)
+          && mayEditDetails(sheet(sheetId).className)
+          && request.resource.data.keys().hasOnly(['roll', 'name', 'father', 'createdAt', 'updatedAt', 'updatedBy'])
+          && request.resource.data.updatedBy == request.auth.uid);
+        allow update: if isAdmin() || (sheetOpen(sheetId) && teachesClass(sheet(sheetId).className)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(editableFields(sheet(sheetId).className))
+          && request.resource.data.updatedBy == request.auth.uid);
+        allow delete: if isAdmin() || (sheetOpen(sheetId) && teachesClass(sheet(sheetId).className)
+          && mayEditDetails(sheet(sheetId).className));
+      }
     }
 
     // Enquiries: the public may only create a well-formed one. Staff read and update; only admins delete.

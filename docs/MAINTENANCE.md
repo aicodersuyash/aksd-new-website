@@ -10,13 +10,28 @@ Everything the school office changes often is done at **theaksd.org/admin**:
 | Add photos to the gallery, hide a photo | Gallery | admin, editor |
 | Add a form or circular for download | Downloads | admin, editor |
 | See and mark enquiries, export them to Excel (CSV) | Enquiries | admin, editor |
+| Open a marks sheet per class and exam, lock it, send it to Results | Marks entry | admin only |
+| Fill in roll no., name, father's name and subject marks | Marks entry | teacher (only the classes and subjects given to them) |
 | Upload, check and publish exam results | Results | admin only |
-| Add or remove staff accounts | Team | admin only |
+| Add teachers, give them classes and subjects, add or remove staff | Team | admin only |
 
 Changes show on the website within a few seconds.
 
 **Staff accounts:** give each person their own account (Team page). Use the **editor**
 role unless they must handle results. Remove people who leave the school on the same day.
+
+**Teachers and marks:**
+
+1. Team, *Add a teacher*: name, email and a password you choose, then one row per class. Tick
+   *Roll no., name and father's name* for the class teacher, and write the subjects (comma
+   separated) the teacher marks, spelt the same as in the marks sheet. Give the teacher the
+   email and password privately. *Edit classes* changes this later.
+2. Marks entry, *Open a marks sheet*: class, exam, session and subjects (one per line, add
+   `(grade)` for a grade-only subject). It can start with the students from the class's last sheet.
+3. Teachers sign in at /admin and see only Marks entry. Each box saves when they leave it.
+4. When the sheet is complete, *Lock sheet* (teachers can no longer change it), then
+   *Send to Results*. Total, percentage and rank are worked out from the marks.
+5. Results, *Check results*, then *Publish to website*.
 
 ## Changes that need the code
 
