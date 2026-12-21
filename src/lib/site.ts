@@ -36,7 +36,15 @@ export const site = {
     facebook: "https://facebook.com/aksdrs",
   },
   mapsQuery: "AKSD Residential School, Chandayan, Mohanpur, Deoghar, Jharkhand 814157",
+  // The school's own Google Maps listing ("Anil Kumar Shakuntala Devi Residential School").
+  // Directions use these so they lead to the campus gate, not a nearby address match.
+  maps: { lat: 24.492692, lng: 86.818411, placeId: "ChIJvxmNP6oY8TkRun7Ex6_NzBg" },
 } as const;
+
+/** Google Maps directions to the school's exact listing. */
+export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${site.maps.lat},${site.maps.lng}&destination_place_id=${site.maps.placeId}`;
+/** The school's Google Maps listing. */
+export const placeUrl = `https://www.google.com/maps/search/?api=1&query=${site.maps.lat},${site.maps.lng}&query_place_id=${site.maps.placeId}`;
 
 // The two people the school is named after: the founder's parents.
 // Add each person's story to `story` (one paragraph per string) and a photo path

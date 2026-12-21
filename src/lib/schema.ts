@@ -1,10 +1,10 @@
-import { site } from "./site";
+import { placeUrl, site } from "./site";
 
 // JSON-LD for Google. Only verified facts from site.ts are used.
 // School is a subtype of EducationalOrganization (and of LocalBusiness-like Place data
 // through address, hours and map), which is what powers the knowledge panel and maps.
 export function schoolJsonLd() {
-  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapsQuery)}`;
+  const mapUrl = placeUrl;
   return {
     "@context": "https://schema.org",
     "@type": ["School", "EducationalOrganization"],
@@ -29,6 +29,7 @@ export function schoolJsonLd() {
       addressCountry: site.address.country,
     },
     hasMap: mapUrl,
+    geo: { "@type": "GeoCoordinates", latitude: site.maps.lat, longitude: site.maps.lng },
     areaServed: [{ "@type": "City", name: "Deoghar" }, { "@type": "AdministrativeArea", name: "Jharkhand" }],
     openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "07:00", closes: "18:00" }],
     identifier: [
