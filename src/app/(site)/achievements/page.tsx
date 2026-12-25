@@ -17,7 +17,6 @@ const items = [
   { yr: "2025", kind: "Community", title: "Raksha Bandhan at Mohanpur Police Station", text: "Our girls visited the police station to tie rakhi to the officers and staff." },
   { yr: "2024", kind: "Recognition", title: "District-level Best Student Awards", text: "Several AKSD students were honoured at the Best Student Award function organised by Vivekananda Shaikshanik, Sansthanik & Kreeda Sansthan." },
   { yr: "2017", kind: "Academic", title: "First JAC board batch", text: "Our first batch sat and cleared the JAC Class 8 board examination." },
-  { yr: "2014", kind: "Community", title: "Condolence assembly for the Peshawar school victims", text: "Students held an assembly in memory of the children killed in the Peshawar school attack." },
 ];
 
 export default function AchievementsPage() {
