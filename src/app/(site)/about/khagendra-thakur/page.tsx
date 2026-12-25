@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { og } from "@/lib/seo";
-import Image from "next/image";
+import { PhotoSlider, type Slide } from "@/components/ui/PhotoSlider";
+import writing from "@public/images/leaders/dr-khagendra-thakur-writing.jpg";
+import portrait from "@public/images/leaders/dr-khagendra-thakur-portrait.jpg";
 import assembly from "@public/images/leaders/dr-khagendra-thakur-aksd-assembly-2019-v2.jpg";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
@@ -18,7 +20,15 @@ export const metadata: Metadata = {
 // Researched in December 2026 from: Business Standard (PTI) obituary, 13 Jan 2020; Vani Prakashan
 // author page; Prabhat Khabar tribute. As a school, the site leaves out politics and religion, so his
 // party and newspaper work and outside links to his writing are not shown.
-// The guru and disciple bond is the founder's family's own account. The photo is a still from the family's own video of the 2019 assembly.
+// The guru and disciple bond is the founder's family's own account.
+// PHOTOS: the first two slides were first published by others and stay credited. The school
+// approved using them (Dec 2026). If an owner objects, delete those two entries and their files. The photo is a still from the family's own video of the 2019 assembly.
+const photos: Slide[] = [
+  { img: writing, alt: "Dr. Khagendra Thakur reading at his desk, in glasses and a white kurta", caption: "Dr. Khagendra Thakur at his writing desk. Photo courtesy: Musafir Baitha, via Samalochan" },
+  { img: portrait, alt: "Portrait of Dr. Khagendra Thakur", caption: "Dr. Khagendra Thakur. Photo: Amar Ujala" },
+  { img: assembly, alt: "Dr. Khagendra Thakur speaking at a podium with the AKSD school crest", caption: "Dr. Khagendra Thakur addressing the AKSD school assembly, 24 January 2019" },
+];
+
 const books: { kind: string; titles: string[] }[] = [
   { kind: "Poetry", titles: ["धार एक व्याकुल", "रक्त कमल परती पर"] },
   { kind: "Criticism", titles: ["आलोचना के बहाने", "कविता का वर्तमान", "दिव्या का सौंदर्य", "रामधारी सिंह 'दिनकर': व्यक्तित्व और कृतित्व"] },
@@ -63,10 +73,7 @@ export default function KhagendraThakurPage() {
             </div>
           </Reveal>
           <div>
-          <figure className="mx-auto mb-8 max-w-[350px]">
-            <Image src={assembly} alt="Dr. Khagendra Thakur speaking at a podium with the AKSD school crest" placeholder="blur" sizes="350px" className="w-full rounded-sm" preload loading="eager" fetchPriority="high" />
-            <figcaption className="mt-2.5 text-[.9rem] text-ink-2">Dr. Khagendra Thakur addressing the AKSD school assembly, 24 January 2019</figcaption>
-          </figure>
+          <div className="mb-8"><PhotoSlider slides={photos} label="Photos of Dr. Khagendra Thakur" /></div>
           <Reveal delay={0.1} className="rounded-sm border border-line bg-paper p-7">
             <h2 className="text-[1.4rem]">Selected books</h2>
             <dl className="mt-4">

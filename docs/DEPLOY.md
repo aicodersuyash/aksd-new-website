@@ -99,6 +99,11 @@ If anything is wrong, stop here. The current theaksd.org is still unchanged.
 
 This is the step that replaces the current site. Do it when the school office is ready.
 
+**Photos to know about:** two photos on the Dr. Khagendra Thakur page (`dr-khagendra-thakur-writing.jpg`,
+first published on Samalochan, and `dr-khagendra-thakur-portrait.jpg`, from Amar Ujala) carry their credits.
+The school approved using them. If an owner objects, delete their two entries in `photos` in
+`src/app/(site)/about/khagendra-thakur/page.tsx` and the two files in `public/images/leaders/`.
+
 1. In Cloudflare: **Add a domain → theaksd.org → Free plan.**
    Cloudflare copies the existing DNS records. Check that they look like the ones at your registrar.
 2. Cloudflare gives you **two nameservers** (for example `ana.ns.cloudflare.com`).
