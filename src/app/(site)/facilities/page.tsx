@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { og } from "@/lib/seo";
 import Image, { type StaticImageData } from "next/image";
-import { School, Library, Monitor, Trophy, BedDouble, UtensilsCrossed, Bus, ShieldCheck, Trees, Zap } from "lucide-react";
+import { Droplets, GraduationCap, MessageCircle, School, Monitor, Trophy, BedDouble, UtensilsCrossed, Bus, ShieldCheck, Trees, Zap } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { ImageReveal, Reveal } from "@/components/ui/Reveal";
@@ -19,9 +19,9 @@ export const metadata: Metadata = {
 };
 
 const items = [
+  { icon: GraduationCap, t: "Trained teachers", d: "Trained teachers for every class, from Nursery to Class 10." },
   { icon: School, t: "Classrooms", d: "Well-ventilated, naturally lit classrooms." },
-  { icon: Library, t: "Library", d: "Books and reference material for every class." },
-  { icon: Monitor, t: "Computer lab", d: "Internet-enabled lab for digital literacy." },
+  { icon: Monitor, t: "Computer lab and library", d: "An internet-enabled computer lab, and books and reference material for every class." },
   { icon: Trophy, t: "Sports grounds", d: "Open fields for cricket, football, volleyball and outdoor games." },
   { icon: BedDouble, t: "Boys' and girls' hostels", d: "Separate residential blocks with care around the clock." },
   { icon: UtensilsCrossed, t: "Dining hall", d: "A hygienic kitchen serving nutritious meals." },
@@ -29,6 +29,8 @@ const items = [
   { icon: ShieldCheck, t: "Safety and CCTV", d: "CCTV surveillance and controlled entry." },
   { icon: Trees, t: "Green campus", d: "3 acres of trees and open ground near Trikut Pahar." },
   { icon: Zap, t: "Power backup", d: "Inverters and generators keep classes running." },
+  { icon: Droplets, t: "R.O. drinking water", d: "Purified R.O. drinking water for students." },
+  { icon: MessageCircle, t: "Parent updates", d: "Announcements on the school's WhatsApp community and regular parent-teacher meetings." },
 ];
 
 const features: { img: StaticImageData; alt: string; title: string; text: string }[] = [
@@ -42,7 +44,7 @@ export default function FacilitiesPage() {
     <>
       <PageHero title="Facilities" intro="Everything a day scholar or boarder needs, on one 3-acre campus at the foot of Trikut Pahar." crumbs={[{ href: "/facilities", label: "Facilities" }]} image={hero} />
       <Section tone="white">
-        <ul className="grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="grid gap-px overflow-hidden rounded-sm border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {items.map((it, i) => (
             <Reveal as="li" key={it.t} delay={(i % 5) * 0.06} className="group bg-white p-6 transition-colors hover:bg-paper">
               <it.icon aria-hidden size={28} strokeWidth={1.6} className="mb-3 text-accent transition-transform duration-300 group-hover:-translate-y-0.5" />

@@ -95,7 +95,7 @@ export default function FeesPage() {
           <div>
             <h2 className="h2-size">Hostel fees</h2>
             <p className="mt-3 mb-6 text-ink-2">
-              For residential students, who live on campus in separate boys&apos; and girls&apos; hostels. <TextLink href="/facilities">See the facilities</TextLink>
+              For residential students, who live on campus in separate boys&apos; and girls&apos; hostels. The hostel charge includes tuition, so residential students don&apos;t pay monthly tuition. <TextLink href="/facilities">See the facilities</TextLink>
             </p>
             <ChargeTable label="Hostel fees" charges={hostelCharges} />
           </div>

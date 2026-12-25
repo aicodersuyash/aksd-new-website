@@ -20,6 +20,7 @@ export function Visit() {
               </li>
             ))}
             <li className="grid grid-cols-[120px_1fr] border-t border-line py-3"><span className="text-ink-2">Office hours</span>{site.hours}</li>
+            <li className="grid grid-cols-[120px_1fr] border-t border-line py-3"><span className="text-ink-2">School day</span>{site.schoolDay}, changing slightly with the season</li>
             <li className="grid grid-cols-[120px_1fr] border-t border-line py-3"><span className="text-ink-2">Landmark</span>{site.address.landmark}</li>
           </ul>
           <Button href={directionsUrl} target="_blank" rel="noopener">Get directions</Button>

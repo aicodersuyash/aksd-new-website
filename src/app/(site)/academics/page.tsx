@@ -12,7 +12,7 @@ import yoga from "@public/images/events/aksd-international-yoga-day-2024.jpg";
 
 export const metadata: Metadata = {
   title: "Academics",
-  description: "Academics at AKSD Residential School, Deoghar: JAC-affiliated curriculum from Nursery to Class 10, taught in English and Hindi, with three examinations a year.",
+  description: "Academics at AKSD Residential School, Deoghar: JAC-affiliated school following the NCERT pattern from Nursery to Class 10, in English medium, with three examinations a year.",
   alternates: { canonical: "/academics" },
   openGraph: og("/academics"),
 };
@@ -25,8 +25,8 @@ const stages = [
 ];
 
 const pillars = [
-  { icon: BookOpen, title: "NEP 2020 aligned", text: "Activity-based, student-centred teaching in Mathematics, Science, Social Studies, Hindi and English." },
-  { icon: Languages, title: "English and Hindi", text: "Bilingual teaching builds confidence in both languages." },
+  { icon: BookOpen, title: "NCERT pattern", text: "NCERT books and pattern, with activity-based, student-centred teaching in line with NEP 2020." },
+  { icon: Languages, title: "English medium", text: "Classes are taught in English, with some teaching in Hindi for better understanding, as NEP 2020 encourages." },
   { icon: Award, title: "JAC affiliated", text: `Affiliated to the Jharkhand Academic Council, school code ${site.jacCode}. Board results since our first batch in 2017.` },
   { icon: Monitor, title: "Computer lab", text: "An internet-connected lab for computer lessons and digital literacy." },
   { icon: HeartHandshake, title: "Values and yoga", text: "Morning yoga, moral education and prayer assembly are part of every day." },
@@ -42,7 +42,7 @@ const exams = [
 export default function AcademicsPage() {
   return (
     <>
-      <PageHero title="Academics" intro="A JAC-affiliated curriculum from Nursery to Class 10, taught in English and Hindi, with yoga, values and the arts built into the week." crumbs={[{ href: "/academics", label: "Academics" }]} image={hero} />
+      <PageHero title="Academics" intro="A JAC-affiliated school that follows NCERT books and pattern from Nursery to Class 10, in English medium, with yoga, values and the arts built into the week." crumbs={[{ href: "/academics", label: "Academics" }]} image={hero} />
 
       <Section tone="white" title="How we teach">
         <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">

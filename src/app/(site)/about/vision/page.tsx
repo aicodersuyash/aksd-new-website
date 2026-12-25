@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 const values = [
-  { hi: "ज्ञान", en: "Knowledge", text: "Strong foundations in every subject, taught in English and Hindi." },
+  { hi: "ज्ञान", en: "Knowledge", text: "Strong foundations in every subject, following the NCERT pattern." },
   { hi: "संस्कार", en: "Values", text: "Discipline, respect and care, built into daily school life." },
   { hi: "नेतृत्व", en: "Leadership", text: "Assemblies, events and sport where children learn to lead." },
   { hi: "स्वावलंबन", en: "Self-reliance", text: "Residential life that teaches children to manage on their own." },

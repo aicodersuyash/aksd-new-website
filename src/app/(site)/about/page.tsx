@@ -29,7 +29,9 @@ const facts: [string, string][] = [
   ["UDISE code", site.udise],
   ["Classes", site.classes],
   ["Type", "Co-educational, day-cum-residential"],
-  ["Medium", "English and Hindi"],
+  ["Curriculum", site.curriculum],
+  ["Medium", site.medium],
+  ["School day", `${site.schoolDay} (changes slightly with the season)`],
   ["Campus", "3 acres, in front of Trikut Pahar"],
 ];
 
@@ -44,7 +46,7 @@ export default function AboutPage() {
             <h2 className="!mt-0">How the school began</h2>
             <p>Prof. Palan Kumar Jha spent 36 years teaching, including more than ten at LDSAS College. He founded Anil Kumar Shakuntala Devi Residential School on 29 February 2012 with one aim: children in this region should not have to leave home to get a good education.</p>
             <p>The school was inaugurated on 27 January 2013 by the renowned Hindi poet Dr. Khagendra Thakur. Its first batch sat the JAC Class 8 board examination in 2017.</p>
-            <p>Today AKSD teaches Nursery to Class 10, in English and Hindi, to day scholars and to boarders who live in separate boys&apos; and girls&apos; hostels on campus.</p>
+            <p>Today AKSD teaches Nursery to Class 10, following the NCERT pattern in English medium, to day scholars and to boarders who live in separate boys&apos; and girls&apos; hostels on campus.</p>
           </Reveal>
           <ImageReveal className="aspect-[4/3] rounded-sm">
             <Image src={grounds} alt="AKSD school buildings and the open ground with the Trikut hills behind" placeholder="blur" sizes="(min-width:1024px) 560px, 100vw" className="h-full w-full object-cover" />

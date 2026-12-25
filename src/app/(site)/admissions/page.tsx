@@ -33,8 +33,8 @@ export default function AdmissionsPage() {
         <a href="#enquiry" className="rise rise-2 mt-8 inline-flex rounded-sm bg-action px-5 py-3.5 font-semibold leading-none text-white transition-colors hover:bg-action-2">Send an enquiry</a>
       </PageHero>
 
-      <Section tone="white" title="How admission works" intro="Four steps, all done at the school office.">
-        <ol className="grid gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-2 lg:grid-cols-4">
+      <Section tone="white" title="How admission works" intro="Three steps, all done at the school office.">
+        <ol className="grid gap-px overflow-hidden rounded-sm border border-line bg-line md:grid-cols-3">
           {admissionSteps.map((s, i) => (
             <Reveal as="li" key={s.t} delay={i * 0.08} className="relative bg-white p-6">
               <span className="font-display text-[2.4rem] leading-none text-accent-ink">{i + 1}</span>
@@ -63,6 +63,8 @@ export default function AdmissionsPage() {
               <TextLink href="/facilities">See the facilities</TextLink>
             </p>
             <p className="mt-6"><TextLink href="/fees">See the fee structure for {site.admissionSession}</TextLink></p>
+            <h2 className="h2-size mt-12">Leaving the school</h2>
+            <p className="mt-3 text-ink-2">A transfer certificate (TC) is issued 15 days after the written request, once all school dues are paid.</p>
           </Reveal>
           <ImageReveal className="aspect-[4/3] rounded-sm" delay={0.1}>
             <Image src={gate} alt="The AKSD school entrance gate" placeholder="blur" sizes="(min-width:1024px) 560px, 100vw" className="h-full w-full object-cover" />

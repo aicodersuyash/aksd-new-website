@@ -15,6 +15,9 @@ export const site = {
   jacCode: "420214",
   udise: "20070131901",
   classes: "Nursery to Class 10",
+  // Approved by the school, Dec 2026. JAC board, NCERT books and pattern.
+  medium: "English, with some Hindi medium for better understanding",
+  curriculum: "NCERT books and pattern",
   // Change this one value when a new admission season opens; every page follows.
   admissionSession: "2027–28",
   address: {
@@ -30,7 +33,10 @@ export const site = {
     { display: "+91 79033 81982", tel: "+917903381982" },
     { display: "+91 79039 36449", tel: "+917903936449" },
   ],
+  // Office and parents' visiting hours.
   hours: "Every day, 7 AM to 6 PM",
+  // The school day, approved Dec 2026. It shifts a little with the season.
+  schoolDay: "7:30 AM to 1:30 PM",
   social: {
     youtube: "https://youtube.com/@aksdrs",
     facebook: "https://facebook.com/aksdrs",
