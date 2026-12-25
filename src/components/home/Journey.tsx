@@ -4,7 +4,7 @@ import bg from "@public/images/campus/trikut-pahar-sunrise-near-aksd.jpg";
 
 const steps = [
   { yr: "2012", kind: "Founding", title: "AKSD is founded", text: "Prof. Palan Kumar Jha establishes the school on 29 February 2012, under the Sishupalan Educational & Welfare Society." },
-  { yr: "2013", kind: "Founding", title: "Inauguration by Dr. Khagendra Thakur", text: "The renowned Hindi poet opens the school on 27 January 2013." },
+  { yr: "2013", kind: "Founding", title: "Inauguration by Dr. Khagendra Thakur", text: "The Hindi critic and poet, our founder's teacher, opens the school on 27 January 2013." },
   { yr: "2017", kind: "Academic", title: "First JAC board batch", text: "Our first batch sits and clears the JAC Class 8 board examination." },
   { yr: "Today", kind: "The school now", title: "Nursery to Class 10, day and residential", text: "Separate boys' and girls' hostels, three school buses for day scholars, and a 3-acre campus at the foot of Trikut Pahar." },
 ];

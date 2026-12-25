@@ -26,7 +26,7 @@ export function About() {
         <Reveal>
           <h2 className="h2-size">A school built for the children of Santhal Pargana</h2>
           <p className="lede mt-4">Prof. Palan Kumar Jha founded AKSD in 2012 so that children in this region could study close to home, in a safe place, without giving up on quality.</p>
-          <p className="mt-4">The school was inaugurated on 27 January 2013 by the Hindi poet Dr. Khagendra Thakur. It is run by the {site.society} and follows the NCERT pattern in English medium, with yoga, sport, music and values education as part of every week.</p>
+          <p className="mt-4">The school was inaugurated on 27 January 2013 by the Hindi critic and poet Dr. Khagendra Thakur, our founder&apos;s teacher. It is run by the {site.society} and follows the NCERT pattern in English medium, with yoga, sport, music and values education as part of every week.</p>
           <dl className="mt-7 grid grid-cols-[auto_1fr] gap-x-7 gap-y-2.5 border-t border-line pt-5">
             {facts.map(([k, v]) => (
               <div key={k} className="contents">

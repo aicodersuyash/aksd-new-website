@@ -45,7 +45,7 @@ export default function AboutPage() {
           <Reveal className="prose-school">
             <h2 className="!mt-0">How the school began</h2>
             <p>Prof. Palan Kumar Jha spent 36 years teaching, including more than ten at LDSAS College. He founded Anil Kumar Shakuntala Devi Residential School on 29 February 2012 with one aim: children in this region should not have to leave home to get a good education.</p>
-            <p>The school was inaugurated on 27 January 2013 by the renowned Hindi poet Dr. Khagendra Thakur. Its first batch sat the JAC Class 8 board examination in 2017.</p>
+            <p>The school was inaugurated on 27 January 2013 by the Hindi critic and poet Dr. Khagendra Thakur. Its first batch sat the JAC Class 8 board examination in 2017.</p>
             <p>Today AKSD teaches Nursery to Class 10, following the NCERT pattern in English medium, to day scholars and to boarders who live in separate boys&apos; and girls&apos; hostels on campus.</p>
           </Reveal>
           <ImageReveal className="aspect-[4/3] rounded-sm">
@@ -54,7 +54,16 @@ export default function AboutPage() {
         </div>
       </Section>
 
+      {/* Biography from published sources; the guru and disciple bond is the family's own account (Dec 2026). */}
       <Section>
+        <Reveal className="prose-school max-w-[68ch]">
+          <h2 className="!mt-0">A guru&apos;s blessing</h2>
+          <p>Dr. Khagendra Thakur (1937–2020) was a noted Hindi critic, poet and satirist, born in Malini village, Godda. He taught Hindi at Murarka College, Sultanganj, where our founder, Prof. Palan Kumar Jha, was a student.</p>
+          <p>Prof. Jha regarded him as his Gurudev, and Dr. Thakur treated him like a son. On 27 January 2013, he inaugurated the school his student had founded.</p>
+        </Reveal>
+      </Section>
+
+      <Section tone="white">
         <Reveal className="grid items-center gap-8 rounded-sm bg-brand p-8 text-white sm:p-12 lg:grid-cols-[1fr_auto]">
           <div>
             <p lang="hi" className="font-display text-[clamp(2rem,4vw,3rem)] leading-none text-highlight">{site.motto.hi}</p>
