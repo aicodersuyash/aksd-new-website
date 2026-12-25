@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { og } from "@/lib/seo";
+import Image from "next/image";
+import assembly from "@public/images/leaders/dr-khagendra-thakur-aksd-assembly-2019.jpg";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -15,7 +17,7 @@ export const metadata: Metadata = {
 // Researched in December 2026 from: Business Standard (PTI) obituary, 13 Jan 2020; Vani Prakashan
 // author page; Prabhat Khabar tribute. As a school, the site leaves out politics and religion, so his
 // party and newspaper work and outside links to his writing are not shown.
-// The guru and disciple bond is the founder's family's own account. No photo until its rights are confirmed.
+// The guru and disciple bond is the founder's family's own account. The photo is a still from the family's own video of the 2019 assembly.
 const books: { kind: string; titles: string[] }[] = [
   { kind: "Poetry", titles: ["धार एक व्याकुल", "रक्त कमल परती पर"] },
   { kind: "Criticism", titles: ["आलोचना के बहाने", "कविता का वर्तमान", "दिव्या का सौंदर्य", "रामधारी सिंह 'दिनकर': व्यक्तित्व और कृतित्व"] },
@@ -44,7 +46,13 @@ export default function KhagendraThakurPage() {
             <p>He wrote about twenty books of criticism, poetry and satire.</p>
             <h2>His bond with AKSD</h2>
             <p>Our founder, Prof. Palan Kumar Jha, was a student at Murarka College. He regarded Dr. Thakur as his Gurudev, and Dr. Thakur treated him like a son. On 27 January 2013, Dr. Thakur inaugurated the school his student had founded.</p>
+            <p>He returned to AKSD on 24 January 2019 and addressed the students at the school assembly.</p>
           </Reveal>
+          <div>
+          <figure className="mx-auto mb-8 max-w-[350px]">
+            <Image src={assembly} alt="Dr. Khagendra Thakur speaking at a podium with the AKSD school crest" placeholder="blur" sizes="350px" className="w-full rounded-sm" preload loading="eager" fetchPriority="high" />
+            <figcaption className="mt-2.5 text-[.9rem] text-ink-2">Dr. Khagendra Thakur addressing the AKSD school assembly, 24 January 2019</figcaption>
+          </figure>
           <Reveal delay={0.1} className="rounded-sm border border-line bg-paper p-7">
             <h2 className="text-[1.4rem]">Selected books</h2>
             <dl className="mt-4">
@@ -56,6 +64,7 @@ export default function KhagendraThakurPage() {
               ))}
             </dl>
           </Reveal>
+          </div>
         </div>
       </Section>
 
