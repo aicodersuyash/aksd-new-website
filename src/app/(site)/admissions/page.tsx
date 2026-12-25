@@ -62,7 +62,7 @@ export default function AdmissionsPage() {
               Day scholars travel on the school buses or come with family. Residential students live on campus in separate boys&apos; and girls&apos; hostels, with meals in the school dining hall.{" "}
               <TextLink href="/facilities">See the facilities</TextLink>
             </p>
-            <p className="mt-6 text-ink-2">The office shares the fee structure for {site.admissionSession} when you call or visit.</p>
+            <p className="mt-6"><TextLink href="/fees">See the fee structure for {site.admissionSession}</TextLink></p>
           </Reveal>
           <ImageReveal className="aspect-[4/3] rounded-sm" delay={0.1}>
             <Image src={gate} alt="The AKSD school entrance gate" placeholder="blur" sizes="(min-width:1024px) 560px, 100vw" className="h-full w-full object-cover" />

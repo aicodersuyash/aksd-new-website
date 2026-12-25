@@ -6,6 +6,7 @@ import { getAllNotices } from "@/lib/notices";
 const pages: [path: string, priority: number, freq: "daily" | "weekly" | "monthly" | "yearly"][] = [
   ["/", 1, "daily"],
   ["/admissions", 0.9, "weekly"],
+  ["/fees", 0.8, "monthly"],
   ["/about", 0.8, "monthly"],
   ["/about/vision", 0.6, "yearly"],
   ["/about/principal-message", 0.5, "yearly"],

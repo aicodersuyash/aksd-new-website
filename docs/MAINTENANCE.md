@@ -53,7 +53,7 @@ deployment and click **Rollback**.
 ## Every new school session
 
 1. Change `admissionSession` in `src/lib/site.ts` (for example `2028–29`).
-2. Update dates and fees on the Admissions page if they changed. Use only official figures.
+2. Update dates on the Admissions page, and the fees in `src/lib/fees.ts`, if they changed. Use only official figures.
 3. Post the admission notice in the dashboard.
 
 ## Monthly checklist (15 minutes)
