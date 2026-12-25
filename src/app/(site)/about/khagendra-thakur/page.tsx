@@ -6,6 +6,7 @@ import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/ui/Reveal";
 import { Button } from "@/components/ui/Button";
+import { VideoPlayer } from "@/components/ui/VideoPlayer";
 
 export const metadata: Metadata = {
   title: "Dr. Khagendra Thakur",
@@ -51,10 +52,7 @@ export default function KhagendraThakurPage() {
             <div className="not-prose flex flex-wrap items-center gap-8">
               <figure className="w-full max-w-[300px] shrink-0">
                 {/* The family's own recording, trimmed before students' faces appear. Plays with sound only when tapped. */}
-                <video controls playsInline preload="none" poster="/media/video/dr-khagendra-thakur-video-poster.jpg" width={220} height={400} className="h-auto w-full rounded-sm bg-ink">
-                  <source src="/media/video/dr-khagendra-thakur-aksd-assembly-2019.mp4" type="video/mp4" />
-                  Your browser can&apos;t play this video.
-                </video>
+                <VideoPlayer src="/video/dr-khagendra-thakur-aksd-assembly-2019.mp4" poster="/media/video/dr-khagendra-thakur-video-poster.jpg" width={220} height={400} label="Dr. Khagendra Thakur at the AKSD school assembly, 2019" />
                 <figcaption className="mt-2.5 text-[.9rem] text-ink-2">School assembly, 24 January 2019. Video in Hindi.</figcaption>
               </figure>
               <blockquote className="max-w-[34ch]">
