@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { og } from "@/lib/seo";
 import Image from "next/image";
-import assembly from "@public/images/leaders/dr-khagendra-thakur-aksd-assembly-2019.jpg";
+import assembly from "@public/images/leaders/dr-khagendra-thakur-aksd-assembly-2019-v2.jpg";
 import { PageHero } from "@/components/PageHero";
 import { Section } from "@/components/Section";
 import { Reveal } from "@/components/ui/Reveal";
@@ -47,6 +47,15 @@ export default function KhagendraThakurPage() {
             <h2>His bond with AKSD</h2>
             <p>Our founder, Prof. Palan Kumar Jha, was a student at Murarka College. He regarded Dr. Thakur as his Gurudev, and Dr. Thakur treated him like a son. On 27 January 2013, Dr. Thakur inaugurated the school his student had founded.</p>
             <p>He returned to AKSD on 24 January 2019 and addressed the students at the school assembly.</p>
+            <h2>Dr. Thakur speaking to AKSD students</h2>
+            <figure className="max-w-[300px]">
+              {/* The family's own recording, trimmed before students' faces appear. Plays with sound only when tapped. */}
+              <video controls playsInline preload="none" poster="/media/video/dr-khagendra-thakur-video-poster.jpg" width={220} height={400} className="h-auto w-full rounded-sm bg-ink">
+                <source src="/media/video/dr-khagendra-thakur-aksd-assembly-2019.mp4" type="video/mp4" />
+                Your browser can&apos;t play this video.
+              </video>
+              <figcaption className="mt-2.5 text-[.9rem] text-ink-2">School assembly, 24 January 2019.</figcaption>
+            </figure>
           </Reveal>
           <div>
           <figure className="mx-auto mb-8 max-w-[350px]">
