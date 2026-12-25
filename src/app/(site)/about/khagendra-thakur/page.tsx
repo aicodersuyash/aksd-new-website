@@ -58,9 +58,9 @@ export default function KhagendraThakurPage() {
                 <figcaption className="mt-2.5 text-[.9rem] text-ink-2">School assembly, 24 January 2019. Video in Hindi.</figcaption>
               </figure>
               <blockquote className="max-w-[34ch]">
-                <p lang="hi" className="font-display text-[1.45rem] leading-relaxed text-brand">तुम रजनी के चाँद बनोगे<br />या दिन के मार्त्तण्ड प्रखर?<br />एक बात है मुझे पूछनी,<br />फूल बनोगे या पत्थर?</p>
-                <p className="mt-3 text-[.92rem] text-ink-2">Will you become the moon of the night, or the blazing sun of the day? I have one thing to ask you: will you become a flower or a stone?</p>
-                <footer className="mt-3 text-[.95rem] font-semibold">Lines by Ramdhari Singh &apos;Dinkar&apos;, recited by Dr. Thakur to the students</footer>
+                <p lang="hi" className="font-display text-[1.45rem] leading-relaxed text-brand">तुम रजनी के चाँद बनोगे<br />या दिन के मार्त्तण्ड प्रखर?<br />एक बात है हमें पूछनी,<br />फूल बनोगे या पत्थर?</p>
+                <p className="mt-3 text-[.92rem] text-ink-2">Will you become the moon of the night, or the blazing sun of the day? We have one thing to ask you: will you become a flower or a stone?</p>
+                <footer className="mt-3 text-[.95rem] font-semibold">From a poem by Ramdhari Singh &apos;Dinkar&apos;, as recited by Dr. Thakur</footer>
               </blockquote>
             </div>
           </Reveal>
