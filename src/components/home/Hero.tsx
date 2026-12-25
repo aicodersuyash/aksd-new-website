@@ -8,8 +8,6 @@ const RIDGE =
   "M0 100 C160 98 300 92 420 90 C500 89 540 80 580 72 C610 66 625 58 640 50 C652 44 660 36 670 26 C678 18 684 12 690 12 C697 12 702 20 710 30 C720 42 728 46 738 44 C750 42 758 32 768 30 C780 28 788 38 800 46 C812 54 822 52 834 48 C846 44 856 46 870 54 C900 70 960 80 1040 86 C1140 92 1260 96 1440 98";
 
 // Each line slides up from behind a mask: a cinematic title reveal.
-// The mask clips anything outside the line box, so Hindi lines get extra room above
-// for the matras (the marks on top of the letters, as in "दी" and "पो").
 function Line({ children, delay, className = "pb-[0.08em]" }: { children: React.ReactNode; delay: number; className?: string }) {
   return (
     <span className={`block overflow-hidden ${className}`}>
@@ -42,7 +40,8 @@ export function Hero() {
       <div className="scroll-fade wrap relative z-10 w-full pt-14 pb-28 md:pt-20 md:pb-40">
         <div className="max-w-[740px]">
           <p lang="hi" className="font-display text-[clamp(2.7rem,7vw,5rem)] font-semibold leading-[1.2]">
-            <Line delay={0.25} className="pt-[0.12em] pb-[0.12em]">{site.motto.hi}</Line>
+            {/* Not masked like the lines below: a mask can clip the tall Hindi matras with some fonts (e.g. on Windows). */}
+            <span className="fade-up block pt-[0.1em]" style={{ animationDelay: "0.25s" }}>{site.motto.hi}</span>
           </p>
           <p className="fade-up mt-2 mb-7 text-[1.05rem] text-white/90" style={{ animationDelay: "0.9s" }}>
             “{site.motto.en}”, the motto on our crest.
