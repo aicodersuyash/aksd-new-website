@@ -60,6 +60,7 @@ export default function AboutPage() {
           <h2 className="!mt-0">A guru&apos;s blessing</h2>
           <p>Dr. Khagendra Thakur (1937–2020) was a noted Hindi critic, poet and satirist, born in Malini village, Godda. He taught Hindi at Murarka College, Sultanganj, where our founder, Prof. Palan Kumar Jha, was a student.</p>
           <p>Prof. Jha regarded him as his Gurudev, and Dr. Thakur treated him like a son. On 27 January 2013, he inaugurated the school his student had founded.</p>
+          <div className="not-prose mt-6"><Button href="/about/khagendra-thakur" variant="line">Read more about Dr. Thakur</Button></div>
         </Reveal>
       </Section>
 
