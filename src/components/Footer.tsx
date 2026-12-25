@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 const cols = [
   { h: "School", links: [["/about", "About us"], ["/about/vision", "Our vision"], ["/about/principal-message", "Principal's message"], ["/faculty", "Faculty"], ["/achievements", "Achievements"], ["/facilities", "Facilities"]] },
-  { h: "Students and parents", links: [["/admissions", "Admissions"], ["/fees", "Fee structure"], ["/results", "Results"], ["/notices", "Notices"], ["/downloads", "Downloads"], ["/gallery", "Gallery"]] },
+  { h: "Students and parents", links: [["/admissions", "Admissions"], ["/fees", "Fee structure"], ["/results", "Results"], ["/notices", "Notices"], ["/news", "News"], ["/downloads", "Downloads"], ["/gallery", "Gallery"]] },
 ];
 
 export function Footer() {

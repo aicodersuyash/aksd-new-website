@@ -66,11 +66,15 @@ export default function KhagendraThakurPage() {
                 <figcaption className="mt-2.5 text-[.9rem] text-ink-2">School assembly, 24 January 2019. Video in Hindi.</figcaption>
               </figure>
               <blockquote className="max-w-[34ch]">
-                <p lang="hi" className="font-display text-[1.45rem] leading-relaxed text-brand">तुम रजनी के चाँद बनोगे<br />या दिन के मार्त्तण्ड प्रखर?<br />एक बात है हमें पूछनी,<br />फूल बनोगे या पत्थर?</p>
+                <p lang="hi" className="font-display text-[1.45rem] leading-relaxed text-brand">तुम रजनी के चाँद बनोगे<br />या दिन के मार्त्तण्ड प्रखर?<br />एक बात है हमें पूछनी,<br />तुम फूल बनोगे या पत्थर?</p>
                 <p className="mt-3 text-[.92rem] text-ink-2">Will you become the moon of the night, or the blazing sun of the day? We have one thing to ask you: will you become a flower or a stone?</p>
                 <footer className="mt-3 text-[.95rem] font-semibold">From a poem by Ramdhari Singh &apos;Dinkar&apos;, as recited by Dr. Thakur</footer>
               </blockquote>
             </div>
+            <h3>His message to the students</h3>
+            <p>The moon gives coolness to the night, while the blazing sun is the midday heat that troubles us. In the same way, a stone hurts, and a flower welcomes. So become a flower, and become the moon of the night. With this good wish, go forward in life and study, and whatever success you achieve, work to take it further.</p>
+            <p lang="hi">रजनी का चाँद रात को शीतलता देता है, और मार्त्तण्ड दोपहर की वह धूप है जो गर्मी से सताती है। उसी प्रकार पत्थर से चोट लगती है और फूल से स्वागत होता है। तो तुम फूल बनो और रजनी के चाँद बनो। इसी शुभकामना के साथ जीवन में आगे बढ़ो और पढ़ो, और जो सफलता मिले, उसे और आगे बढ़ाने के लिए काम करो।</p>
+            <p className="text-[.92rem] text-ink-2">Dr. Thakur&apos;s message to AKSD students, 24 January 2019, as retold by the school</p>
           </Reveal>
           <div>
           <div className="mb-8"><PhotoSlider slides={photos} label="Photos of Dr. Khagendra Thakur" /></div>

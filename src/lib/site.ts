@@ -71,5 +71,6 @@ export const nav = [
 export const quickLinks = [
   { href: "/results", label: "Results" },
   { href: "/notices", label: "Notices" },
+  { href: "/news", label: "News" },
   { href: "/downloads", label: "Downloads" },
 ] as const;

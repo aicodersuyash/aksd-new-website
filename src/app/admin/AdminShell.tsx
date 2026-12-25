@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Bell, ClipboardPen, Download, FileSpreadsheet, Images, Inbox, LayoutDashboard, LogOut, ShieldAlert, Users, ExternalLink } from "lucide-react";
+import { Bell, ClipboardPen, Download, FileSpreadsheet, Images, Inbox, LayoutDashboard, LogOut, Newspaper, ShieldAlert, Users, ExternalLink } from "lucide-react";
 import { AuthProvider, useAuth, type Role } from "@/lib/admin/auth";
 import { Btn, Field, inputCls, Notice } from "@/components/admin/ui";
 import logo from "@public/images/brand/aksd-logo.jpg";
@@ -11,6 +11,7 @@ import logo from "@public/images/brand/aksd-logo.jpg";
 const NAV: { href: string; label: string; icon: typeof Bell; roles: Role[] }[] = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, roles: ["admin", "editor"] },
   { href: "/admin/notices", label: "Notices", icon: Bell, roles: ["admin", "editor"] },
+  { href: "/admin/news", label: "News", icon: Newspaper, roles: ["admin", "editor"] },
   { href: "/admin/gallery", label: "Gallery", icon: Images, roles: ["admin", "editor"] },
   { href: "/admin/downloads", label: "Downloads", icon: Download, roles: ["admin", "editor"] },
   { href: "/admin/enquiries", label: "Enquiries", icon: Inbox, roles: ["admin", "editor"] },

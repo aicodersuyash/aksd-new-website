@@ -2,7 +2,7 @@
 import { revalidateTag } from "next/cache";
 import { verifyStaff } from "@/lib/admin/verify";
 
-const TAGS = ["notices", "gallery", "downloads"] as const;
+const TAGS = ["notices", "gallery", "downloads", "news"] as const;
 export type ContentTag = (typeof TAGS)[number];
 
 /** Called by the dashboard after an edit so the public pages show it straight away. */

@@ -46,6 +46,12 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isEditor();
     }
+    // News page: newspaper clippings and the school's own stories. Anyone may read;
+    // only admins and editors may add, change or delete.
+    match /news/{docId} {
+      allow read: if true;
+      allow write: if isEditor();
+    }
     match /gallery/{docId} {
       allow read: if true;
       allow write: if isEditor();
