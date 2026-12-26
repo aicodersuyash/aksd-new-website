@@ -12,6 +12,7 @@ const pages: [path: string, priority: number, freq: "daily" | "weekly" | "monthl
   ["/about/vision", 0.6, "yearly"],
   ["/about/principal-message", 0.5, "yearly"],
   ["/about/khagendra-thakur", 0.5, "yearly"],
+  ["/about/anil-kumar-jha", 0.5, "yearly"],
   ["/academics", 0.8, "monthly"],
   ["/facilities", 0.8, "monthly"],
   ["/campus-life", 0.7, "monthly"],
