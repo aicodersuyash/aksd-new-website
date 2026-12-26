@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   // Old static-site addresses (GitHub Pages) keep working and pass their Google ranking on.
   async redirects() {
     return [
+      // www.theaksd.org -> theaksd.org (the main address). Has no effect until the domain is moved.
+      { source: "/:path*", has: [{ type: "host", value: "www.theaksd.org" }], destination: "https://theaksd.org/:path*", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
       { source: "/notices.html", destination: "/notices", permanent: true },
       { source: "/gallery.html", destination: "/gallery", permanent: true },
